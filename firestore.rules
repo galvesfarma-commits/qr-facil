@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    match /_health_check/{doc} {
+      allow read: if true;
+    }
+
+    match /users/{userId} {
+      // Allow user to read their own status
+      allow get: if isOwner(userId);
+      // Backend handles setting hasLifetimeAccess to true
+    }
+
+    match /payments/{paymentId} {
+      // Allow user to read only their own payments
+      allow get: if isSignedIn() && resource.data.userId == request.auth.uid;
+      // Backend handles all writes
+    }
+  }
+}

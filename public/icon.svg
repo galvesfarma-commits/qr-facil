@@ -1,0 +1,9 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="120" fill="#22C55E"/>
+  <path d="M120 120H220V220H120V120ZM120 292H220V392H120V292ZM292 120H392V220H292V120ZM292 292H342V342H292V292ZM342 342H392V392H342V342ZM342 292H392V342H342V292ZM292 342H342V392H292V342Z" fill="white"/>
+  <path d="M145 145H195V195H145V145ZM145 317H195V367H145V317ZM317 145H367V195H317L317 145Z" fill="#22C55E"/>
+  
+  <!-- Checkmark Badge -->
+  <circle cx="380" cy="380" r="85" fill="white" />
+  <path d="M345 380L370 405L415 355" stroke="#22C55E" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

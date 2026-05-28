@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and access status",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "hasLifetimeAccess": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "hasLifetimeAccess", "updatedAt"]
+    },
+    "PaymentLog": {
+      "title": "Payment Log",
+      "description": "Log of a payment attempt",
+      "type": "object",
+      "properties": {
+        "payment_id": { "type": "string" },
+        "userId": { "type": "string" },
+        "status": { "type": "string" },
+        "amount": { "type": "number" },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store user specific data and access rights"
+    },
+    "/payments/{paymentId}": {
+      "schema": "PaymentLog",
+      "description": "History of payment processing"
+    }
+  }
+}

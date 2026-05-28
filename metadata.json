@@ -1,0 +1,14 @@
+{
+  "name": "QR Fácil",
+  "description": "Leitor universal de QR Code, PIX e Boletos. Otimizado para instalação no smartphone.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "QR Code Scanning",
+    "PIX Payload Extraction",
+    "Boleto Parsing",
+    "PDF QR Detection",
+    "History Management"
+  ]
+}
